@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const updatedAt = '29 lipca 2026 r.';
+
+const sectionStyle = 'margin-top: 2.5rem;';
+const headingStyle = "font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; color: #1A1614; margin: 0 0 1rem;";
+const paragraphStyle = "font-family: 'Barlow', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.8; color: #4C4641; margin: 0 0 1rem;";
+const listStyle = "font-family: 'Barlow', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.8; color: #4C4641; padding-left: 1.2rem; margin: 0;";
+---
+
+<BaseLayout title="Polityka prywatności | Krakowska Gastronomia" description="Polityka prywatności serwisu Krakowska Gastronomia.">
+  <main style="background: #FAF8F4; padding: 7rem 2rem 5rem;">
+    <article style="max-width: 56rem; margin: 0 auto;">
+      <p style="font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: #C4784A; margin: 0 0 1rem;">Dokument informacyjny</p>
+      <h1 style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 400; line-height: 0.95; color: #1A1614; margin: 0 0 1.5rem;">Polityka prywatności</h1>
+      <p style={paragraphStyle}>Ostatnia aktualizacja: {updatedAt}</p>
+      <p style={paragraphStyle}>Ten dokument opisuje zasady przetwarzania danych osobowych w serwisie Krakowska Gastronomia. Został przygotowany na podstawie faktycznie wykrytych formularzy, integracji, cookies i technologii w projekcie.</p>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Administrator</h2>
+        <p style={paragraphStyle}><strong>Administrator danych:</strong> [DO UZUPEŁNIENIA: pełna nazwa firmy / imię i nazwisko, adres, NIP lub KRS, jeżeli dotyczy].</p>
+        <p style={paragraphStyle}><strong>Kontakt:</strong> <a href="mailto:kontakt@krakowskagastronomia.pl" style="color: #C4784A;">kontakt@krakowskagastronomia.pl</a>.</p>
+        <p style={paragraphStyle}><strong>Inspektor ochrony danych:</strong> [DO UZUPEŁNIENIA: informacja, czy IOD został powołany; jeżeli tak, dane kontaktowe].</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Jakie dane przetwarzamy</h2>
+        <ul style={listStyle}>
+          <li>dane podane w formularzu współpracy: imię i nazwisko, adres e-mail, nazwa restauracji, wybrany pakiet, treść wiadomości;</li>
+          <li>dane techniczne związane z korzystaniem ze strony, takie jak adres IP, dane przeglądarki, data i godzina żądania oraz logi bezpieczeństwa;</li>
+          <li>dane konta administracyjnego CMS, w szczególności cookie sesyjne panelu i dane wprowadzane przez uprawnionego administratora;</li>
+          <li>pliki i treści przesyłane w panelu CMS do bazy i storage Supabase, jeżeli zawierają dane osobowe;</li>
+        </ul>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Cele i podstawy prawne</h2>
+        <ul style={listStyle}>
+          <li>obsługa zapytań z formularza i korespondencji: prawnie uzasadniony interes administratora, art. 6 ust. 1 lit. f RODO;</li>
+          <li>podjęcie działań przed zawarciem umowy lub realizacja współpracy, jeżeli zapytanie do tego prowadzi: art. 6 ust. 1 lit. b RODO;</li>
+          <li>utrzymanie bezpieczeństwa strony, panelu CMS i infrastruktury: art. 6 ust. 1 lit. f RODO;</li>
+          <li>dochodzenie lub obrona przed roszczeniami: art. 6 ust. 1 lit. f RODO;</li>
+          <li>wypełnianie obowiązków prawnych, jeżeli wystąpią: art. 6 ust. 1 lit. c RODO;</li>
+        </ul>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Formularze</h2>
+        <p style={paragraphStyle}>Na stronie wykryto formularz współpracy. Jego wysłanie przekazuje dane wpisane w polach formularza do endpointu strony, aby umożliwić kontakt zwrotny. Nie wykryto obowiązkowej zgody marketingowej ani mechanizmu newslettera zapisującego użytkownika do bazy mailingowej.</p>
+        <p style={paragraphStyle}>Formularz newslettera w stopce jest obecnie nieaktywny i nie zapisuje danych. Przed uruchomieniem newslettera należy dodać pełną informację o administratorze, celu, podstawie prawnej, odbiorcach danych, okresie przechowywania oraz osobną, dobrowolną zgodę, jeżeli komunikacja będzie miała charakter marketingowy.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Dostawcy i odbiorcy</h2>
+        <p style={paragraphStyle}>W projekcie wykryto następujących dostawców technicznych: Vercel jako hosting i infrastruktura uruchomieniowa, Supabase jako baza danych i storage plików CMS, Unsplash jako dostawca części zewnętrznych obrazów wyświetlanych na stronie, Google Fonts jako dostawca fontów, unpkg.com i CartoDB jako dostawcy zasobów mapy, dostawca poczty obsługujący domenę kontaktową [DO UZUPEŁNIENIA], dostawcy obsługi IT [DO UZUPEŁNIENIA].</p>
+        <p style={paragraphStyle}>Nie wykryto aktywnych narzędzi Google Analytics, Google Tag Manager, Meta Pixel, Hotjar, Microsoft Clarity, reklam ani remarketingu.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Transfer poza EOG</h2>
+        <p style={paragraphStyle}>Vercel, Supabase oraz dostawcy zasobów mapy mogą korzystać z infrastruktury lub podmiotów powiązanych poza Europejskim Obszarem Gospodarczym. Szczegóły transferów, zawarte umowy powierzenia, standardowe klauzule umowne i ustawienia regionu usług wymagają uzupełnienia i potwierdzenia przez administratora.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Okres przechowywania</h2>
+        <p style={paragraphStyle}>Dane z zapytań są przechowywane przez czas potrzebny do obsługi sprawy, a następnie przez okres wymagany do obrony lub dochodzenia roszczeń, chyba że przepisy wymagają dłuższego przechowywania. Dokładne okresy retencji korespondencji, logów i danych CMS wymagają uzupełnienia przez administratora.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Prawa użytkownika</h2>
+        <p style={paragraphStyle}>Masz prawo dostępu do danych, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych, wniesienia sprzeciwu oraz cofnięcia zgody w dowolnym momencie, jeżeli przetwarzanie odbywa się na podstawie zgody. Cofnięcie zgody nie wpływa na zgodność z prawem przetwarzania sprzed jej cofnięcia.</p>
+        <p style={paragraphStyle}>Masz również prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Dobrowolność danych</h2>
+        <p style={paragraphStyle}>Podanie danych w formularzu jest dobrowolne, ale bez danych kontaktowych i treści zapytania nie będziemy mogli odpowiedzieć. Dane techniczne mogą być konieczne do prawidłowego i bezpiecznego działania strony.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Profilowanie</h2>
+        <p style={paragraphStyle}>W kodzie strony nie wykryto zautomatyzowanego podejmowania decyzji ani profilowania wywołującego skutki prawne lub podobnie istotnie wpływającego na użytkownika.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Cookies</h2>
+        <p style={paragraphStyle}>Szczegóły dotyczące cookies i zewnętrznych zasobów strony opisuje <a href="/polityka-cookies" style="color: #C4784A;">Polityka cookies</a>.</p>
+      </section>
+
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>Aktualizacje</h2>
+        <p style={paragraphStyle}>Polityka może zostać zaktualizowana po zmianie administratora, infrastruktury, formularzy, integracji, cookies lub celów przetwarzania. Przy istotnej zmianie zakresu technologii cookies użytkownik powinien otrzymać możliwość ponownego wyboru zgód.</p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

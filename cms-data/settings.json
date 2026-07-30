@@ -1,0 +1,18 @@
+{
+  "siteName": "Krakowska Gastronomia",
+  "siteDescription": "Przewodnik po najlepszych restauracjach, kawiarniach i lokalach Krakowa. Recenzje, rankingi i aktualności.",
+  "siteUrl": "https://krakowskagastronomia.pl",
+  "defaultImage": "",
+  "instagram": "https://instagram.com/krakowskagastronomia",
+  "facebook": "https://facebook.com/krakowskagastronomia",
+  "footerText": "Niezależny przewodnik po kulinarnym Krakowie. Recenzje, rankingi i aktualności od lokalnych ekspertów.",
+  "footerLinks": [
+    { "label": "O nas", "href": "/o-nas" },
+    { "label": "Współpraca", "href": "/wspolpraca" },
+    { "label": "Polityka prywatności", "href": "/polityka-prywatnosci" }
+  ],
+  "newsletterTitle": "Bądź na bieżąco",
+  "newsletterText": "Cotygodniowe zestawienie najciekawszych otwarć i recenzji prosto na Twój e-mail.",
+  "newsletterButtonText": "Zapisz się",
+  "copyright": "© 2024 Krakowska Gastronomia. Wszystkie prawa zastrzeżone."
+}

@@ -1,0 +1,45 @@
+---
+export const prerender = false;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readData } from '../../lib/cms';
+import type { Article } from '../../types';
+
+const articles = await readData<Article[]>('articles');
+---
+
+<BaseLayout
+  title="Artykuły — Krakowska Gastronomia"
+  description="Teksty, wywiady i rankingi o krakowskiej scenie gastronomicznej. Piszemy o restauracjach, trendach i ludziach za kuchnią."
+>
+  <section style="background: #FAF8F4; padding: 10rem 2rem 6rem; text-align: center; position: relative; overflow: hidden; border-bottom: 1px solid rgba(26,22,20,0.06);">
+    <div style="max-width: 48rem; margin: 0 auto; position: relative;">
+      <p style="color: #C4784A; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1.25rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">Na blogu</p>
+      <h1 style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; color: #1A1614; line-height: 1.1; margin-bottom: 1.5rem;">Artykuły</h1>
+      <p style="color: #6B6560; font-size: 1rem; font-weight: 300; line-height: 1.7; font-family: 'Barlow', system-ui, sans-serif;">Teksty, wywiady i reportaże o krakowskiej scenie gastronomicznej.</p>
+    </div>
+  </section>
+
+  <section style="background: #FAF8F4; padding: 5rem 2rem;">
+    <div style="max-width: 64rem; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+        {articles.map(article => {
+          const pubDate = new Date(article.publishedAt).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+          return (
+            <a href={`/artykuly/${article.slug}`} style="text-decoration: none; display: block; background: white; overflow: hidden; border: 1px solid rgba(26,22,20,0.1); border-radius: 1rem; transition: border-color 0.2s, transform 0.2s;" onmouseover="this.style.borderColor='#C4784A';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(26,22,20,0.1)';this.style.transform='translateY(0)'">
+              <div style="aspect-ratio: 16/9; background: radial-gradient(ellipse at 50% 40%, rgba(196,120,74,0.15) 0%, transparent 60%), linear-gradient(to bottom, #2a1b12 0%, #3d2417 40%, #1a100a 100%);" role="img" aria-label={article.imageAlt}></div>
+              <div style="padding: 1.5rem;">
+                <p style="color: #C4784A; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">{article.category}</p>
+                <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 400; color: #1A1614; line-height: 1.3; margin-bottom: 0.75rem;">{article.title}</h2>
+                <p style="color: #6B6560; font-size: 0.85rem; font-weight: 300; line-height: 1.6; margin-bottom: 1rem; font-family: 'Barlow', system-ui, sans-serif;">{article.excerpt}</p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <time datetime={article.publishedAt} style="color: #6B6560; font-size: 0.7rem; font-family: 'Barlow', system-ui, sans-serif;">{pubDate}</time>
+                  <span style="color: #6B6560; font-size: 0.7rem; font-family: 'Barlow', system-ui, sans-serif;">{article.readingTime} min</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

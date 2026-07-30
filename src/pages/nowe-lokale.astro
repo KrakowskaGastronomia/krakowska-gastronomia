@@ -1,0 +1,18 @@
+---
+export const prerender = false;
+import PageLayout from '../layouts/PageLayout.astro';
+import VenueGrid from '../components/pages/VenueGrid';
+import { readData } from '../lib/cms';
+import type { Venue } from '../types';
+
+const venues = await readData<Venue[]>('venues');
+---
+
+<PageLayout
+  title="Nowe Lokale w Krakowie — Krakowska Gastronomia"
+  description="Świeżo otwarte restauracje, kawiarnie i bary w Krakowie. Odkryj, co nowego pojawiło się na kulinarnej mapie miasta."
+  heroTitle="Nowe Lokale"
+  heroSubtitle="Właśnie otwarte w Krakowie"
+>
+  <VenueGrid venues={venues} client:load />
+</PageLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { SeoProps } from '../types';
+
+interface Props extends SeoProps {
+  heroTitle: string;
+  heroSubtitle?: string;
+  heroDark?: boolean;
+}
+
+const { heroTitle, heroSubtitle, heroDark = false, ...seoProps } = Astro.props;
+---
+
+<BaseLayout {...seoProps}>
+  <section style={`padding: 8rem 2rem 4rem; text-align: center; background: ${heroDark ? '#1A1614' : '#FAF8F4'}; color: ${heroDark ? '#FAF8F4' : '#1A1614'};`}>
+    <div style="max-width: 64rem; margin: 0 auto;">
+      {heroSubtitle === undefined ? null : (
+        <p style={`font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; color: ${heroDark ? '#C4784A' : '#C4784A'};`}>
+          {heroSubtitle}
+        </p>
+      )}
+      <h1 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; font-size: clamp(2.5rem, 6vw, 4.5rem);">
+        {heroTitle}
+      </h1>
+      <div style="height: 1px; background: #C4784A; margin: 1.5rem auto 0; width: 4rem;" />
+    </div>
+  </section>
+  <slot />
+</BaseLayout>

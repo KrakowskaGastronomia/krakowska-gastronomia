@@ -1,0 +1,154 @@
+---
+export const prerender = false;
+---
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Logowanie — Panel CMS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #FAF8F4; font-family: 'Barlow', system-ui, sans-serif; }
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1A1614;
+    }
+    .login-card {
+      background: #FAF8F4;
+      width: 100%;
+      max-width: 400px;
+      padding: 3rem 2.5rem;
+    }
+    .logo-label {
+      font-family: 'Barlow Condensed', system-ui, sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #8B2032;
+      margin-bottom: 0.5rem;
+    }
+    .logo-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #1A1614;
+      margin-bottom: 2.5rem;
+      line-height: 1.2;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: #6B6560;
+      margin-bottom: 0.5rem;
+      font-family: 'Barlow Condensed', system-ui, sans-serif;
+      text-transform: uppercase;
+    }
+    .field-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(26,22,20,0.2);
+      background: #fff;
+      font-family: 'Barlow', system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #1A1614;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field-input:focus {
+      border-color: #8B2032;
+    }
+    .btn-login {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: 0.875rem;
+      background: #8B2032;
+      color: #FAF8F4;
+      border: none;
+      font-family: 'Barlow Condensed', system-ui, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-login:hover { background: #6d1827; }
+    .btn-login:disabled { background: #999; cursor: not-allowed; }
+    .error-msg {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: rgba(139,32,50,0.08);
+      border-left: 3px solid #8B2032;
+      color: #8B2032;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <p class="logo-label">Panel CMS</p>
+      <h1 class="logo-title">Krakowska<br />Gastronomia</h1>
+
+      <form id="loginForm">
+        <label class="field-label" for="password">Hasło dostępu</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="field-input"
+          placeholder="Wpisz hasło..."
+          autocomplete="current-password"
+          required
+        />
+        <div class="error-msg" id="errorMsg">Nieprawidłowe hasło. Spróbuj ponownie.</div>
+        <button type="submit" class="btn-login" id="loginBtn">Zaloguj się</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm') as HTMLFormElement;
+    const btn = document.getElementById('loginBtn') as HTMLButtonElement;
+    const errorMsg = document.getElementById('errorMsg')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = (document.getElementById('password') as HTMLInputElement).value;
+      btn.disabled = true;
+      btn.textContent = 'Logowanie...';
+      errorMsg.classList.remove('visible');
+
+      try {
+        const res = await fetch('/api/cms/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password }),
+        });
+
+        if (res.ok) {
+          window.location.href = '/admin/dashboard';
+        } else {
+          errorMsg.classList.add('visible');
+          btn.disabled = false;
+          btn.textContent = 'Zaloguj się';
+        }
+      } catch {
+        errorMsg.textContent = 'Błąd połączenia. Spróbuj ponownie.';
+        errorMsg.classList.add('visible');
+        btn.disabled = false;
+        btn.textContent = 'Zaloguj się';
+      }
+    });
+  </script>
+</body>
+</html>

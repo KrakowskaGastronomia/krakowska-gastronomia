@@ -1,0 +1,52 @@
+---
+export const prerender = false;
+import PageLayout from '../../layouts/PageLayout.astro';
+import { readData } from '../../lib/cms';
+import type { Ranking } from '../../types';
+
+const rankings = await readData<Ranking[]>('rankings');
+
+const icons: Record<string, string> = {
+  pizza: '🍕', sushi: '🍣', burgery: '🍔', brunch: '🥞',
+  'fine-dining': '🥂', kawiarnie: '☕', wino: '🍷', 'tasting-menu': '✨'
+};
+---
+
+<PageLayout
+  title="Rankingi Restauracji w Krakowie — Krakowska Gastronomia"
+  description="Nasze rankingi najlepszych restauracji w Krakowie — pizza, sushi, brunch, fine dining i więcej. Sprawdzone przez krytyków."
+  heroTitle="Rankingi"
+  heroSubtitle="Sprawdzone przez naszych krytyków"
+>
+  <section style="background: #FAF8F4; padding: 5rem 2rem;">
+    <div style="max-width: 72rem; margin: 0 auto;">
+      <p style="text-align: center; color: #6B6560; font-size: 0.875rem; font-weight: 300; margin-bottom: 3.5rem; max-width: 40rem; margin-left: auto; margin-right: auto; line-height: 1.7; font-family: 'Barlow', system-ui, sans-serif;">
+        Nasze rankingi powstają przez miesiące testów, dziesiątki wizyt i niezliczone rozmowy z kucharzami, krytykami i stałymi bywalcami. Żadna selekcja nie jest tu przypadkowa.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+        {rankings.map((ranking) => (
+          <a
+            href={`/rankingi/${ranking.slug}`}
+            style="text-decoration: none; display: block; overflow: hidden; background: white; border: 1px solid rgba(26,22,20,0.1); border-radius: 1rem; transition: border-color 0.2s, transform 0.2s;"
+            onmouseover="this.style.borderColor='#C4784A';this.style.transform='translateY(-4px)'"
+            onmouseout="this.style.borderColor='rgba(26,22,20,0.1)';this.style.transform='translateY(0)'"
+          >
+            <div style="padding: 2.5rem; background: #FAF8F4; position: relative; overflow: hidden;">
+              <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">{ranking.icon || icons[ranking.category] || '🍽️'}</span>
+              <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.375rem; font-weight: 400; color: #1A1614; line-height: 1.3; margin-bottom: 0.5rem;">{ranking.title}</h2>
+              <p style="color: #6B6560; font-size: 0.8rem; font-weight: 300; line-height: 1.5; font-family: 'Barlow', system-ui, sans-serif;">{ranking.subtitle}</p>
+            </div>
+            <div style="padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(26,22,20,0.08);">
+              <div>
+                <span style="color: #6B6560; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Barlow Condensed', system-ui, sans-serif;">
+                  {ranking.venues.length} lokali · Aktualizacja {new Date(ranking.updatedAt).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' })}
+                </span>
+              </div>
+              <span style="color: #C4784A; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-family: 'Barlow Condensed', system-ui, sans-serif;">Czytaj →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</PageLayout>

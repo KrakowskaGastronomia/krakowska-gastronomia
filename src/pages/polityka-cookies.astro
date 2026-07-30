@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const updatedAt = '29 lipca 2026 r.';
+
+const rows = [
+  {
+    name: 'cms_session',
+    provider: 'Krakowska Gastronomia',
+    domain: 'krakowska-gastronomia.vercel.app / domena własna po podpięciu',
+    category: 'Niezbędne',
+    purpose: 'Utrzymanie zalogowanej sesji w panelu CMS.',
+    period: '24 godziny',
+    type: 'Cookie własne, httpOnly',
+  },
+  {
+    name: 'Google Fonts',
+    provider: 'Google',
+    domain: 'fonts.googleapis.com, fonts.gstatic.com',
+    category: 'Treści strony',
+    purpose: 'Załadowanie krojów pisma używanych przez stronę i panel CMS.',
+    period: 'Brak cookie w kodzie strony; możliwe cache przeglądarki i logi techniczne dostawcy',
+    type: 'Zasób zewnętrzny',
+  },
+  {
+    name: 'Leaflet CSS z unpkg.com',
+    provider: 'unpkg.com',
+    domain: 'unpkg.com',
+    category: 'Funkcjonalne',
+    purpose: 'Załadowanie stylów interaktywnej mapy po zgodzie funkcjonalnej.',
+    period: 'Brak cookie w kodzie strony; możliwe logi techniczne dostawcy',
+    type: 'Zasób zewnętrzny',
+  },
+  {
+    name: 'Kafelki mapy CartoDB',
+    provider: 'CartoDB',
+    domain: 'basemaps.cartocdn.com',
+    category: 'Funkcjonalne',
+    purpose: 'Wyświetlenie interaktywnej mapy lokali po zgodzie funkcjonalnej.',
+    period: 'Brak cookie w kodzie strony; możliwe logi techniczne dostawcy',
+    type: 'Zasób zewnętrzny',
+  },
+  {
+    name: 'Obrazy z images.unsplash.com',
+    provider: 'Unsplash',
+    domain: 'images.unsplash.com',
+    category: 'Treści strony',
+    purpose: 'Wyświetlenie części obrazów lokali i artykułów użytych jako treść strony.',
+    period: 'Brak cookie w kodzie strony; możliwe logi techniczne dostawcy',
+    type: 'Zasób zewnętrzny',
+  },
+];
+
+const paragraphStyle = "font-family: 'Barlow', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.8; color: #4C4641; margin: 0 0 1rem;";
+const headingStyle = "font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; color: #1A1614; margin: 0 0 1rem;";
+---
+
+<BaseLayout title="Polityka cookies | Krakowska Gastronomia" description="Polityka cookies serwisu Krakowska Gastronomia.">
+  <main style="background: #FAF8F4; padding: 7rem 2rem 5rem;">
+    <article style="max-width: 64rem; margin: 0 auto;">
+      <p style="font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: #C4784A; margin: 0 0 1rem;">Zarządzanie zgodami</p>
+      <h1 style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 400; line-height: 0.95; color: #1A1614; margin: 0 0 1.5rem;">Polityka cookies</h1>
+      <p style={paragraphStyle}>Ostatnia aktualizacja: {updatedAt}</p>
+      <p style={paragraphStyle}>Cookies to niewielkie pliki zapisywane na urządzeniu użytkownika. Podobne technologie, takie jak cache przeglądarki, mogą wspierać ładowanie zasobów strony bez tworzenia klasycznego pliku cookie.</p>
+
+      <section style="margin-top: 2.5rem;">
+        <h2 style={headingStyle}>Kategorie</h2>
+        <p style={paragraphStyle}><strong>Niezbędne</strong> są wymagane do działania panelu CMS.</p>
+        <p style={paragraphStyle}><strong>Treści strony i funkcjonalne</strong> obejmują zasoby potrzebne do prezentacji strony, fontów, obrazów i mapy.</p>
+        <p style={paragraphStyle}><strong>Analityczne</strong> nie są obecnie wykorzystywane.</p>
+        <p style={paragraphStyle}><strong>Marketingowe</strong> nie są obecnie wykorzystywane. Nie wykryto pikseli reklamowych ani remarketingu.</p>
+      </section>
+
+      <section style="margin-top: 2.5rem;">
+        <h2 style={headingStyle}>Wykryte technologie</h2>
+        <div style="overflow-x: auto; border: 1px solid rgba(26,22,20,0.1); background: #FFFFFF;">
+          <table style="width: 100%; border-collapse: collapse; min-width: 760px; font-family: 'Barlow', system-ui, sans-serif; color: #4C4641;">
+            <thead>
+              <tr style="background: #F2EDE5;">
+                {['Nazwa', 'Dostawca', 'Domena', 'Kategoria', 'Cel', 'Okres', 'Rodzaj'].map((head) => (
+                  <th style="text-align: left; padding: 0.9rem; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #6B6560;">{head}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr style="border-top: 1px solid rgba(26,22,20,0.08);">
+                  <td style="padding: 0.9rem; vertical-align: top;">{row.name}</td>
+                  <td style="padding: 0.9rem; vertical-align: top;">{row.provider}</td>
+                  <td style="padding: 0.9rem; vertical-align: top;">{row.domain}</td>
+                  <td style="padding: 0.9rem; vertical-align: top;">{row.category}</td>
+                  <td style="padding: 0.9rem; vertical-align: top;">{row.purpose}</td>
+                  <td style="padding: 0.9rem; vertical-align: top;">{row.period}</td>
+                  <td style="padding: 0.9rem; vertical-align: top;">{row.type}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-top: 2.5rem;">
+        <h2 style={headingStyle}>Zgoda i wycofanie</h2>
+        <p style={paragraphStyle}>W chwili wdrożenia na stronie nie działa osobny baner zarządzania zgodami, ponieważ w projekcie nie wykryto aktywnych narzędzi analitycznych ani reklamowych. Jeżeli takie narzędzia zostaną dodane, powinny zostać objęte mechanizmem zgód przed uruchomieniem.</p>
+      </section>
+
+      <section style="margin-top: 2.5rem;">
+        <h2 style={headingStyle}>Ustawienia przeglądarki</h2>
+        <p style={paragraphStyle}>Możesz usuwać cookies i dane stron w ustawieniach swojej przeglądarki. Zablokowanie technologii niezbędnych może spowodować, że panel CMS albo niektóre funkcje strony nie będą działać prawidłowo.</p>
+      </section>
+
+      <section style="margin-top: 2.5rem;">
+        <h2 style={headingStyle}>Brak analityki i marketingu</h2>
+        <p style={paragraphStyle}>W chwili audytu nie wykryto aktywnych narzędzi analitycznych ani marketingowych, takich jak Google Analytics, Google Tag Manager, Meta Pixel, Hotjar lub Microsoft Clarity. Jeżeli zostaną dodane, muszą być ładowane dopiero po uzyskaniu odpowiedniej zgody.</p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

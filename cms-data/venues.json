@@ -1,0 +1,374 @@
+[
+  {
+    "id": "1",
+    "name": "Fiorentina",
+    "slug": "fiorentina",
+    "district": "Stare Miasto",
+    "cuisine": "Polska",
+    "priceRange": "€€€€",
+    "isPremium": true,
+    "isNew": false,
+    "rating": 4.8,
+    "reviewCount": 650,
+    "address": "ul. Grodzka 63, Stare Miasto",
+    "lat": 50.0558,
+    "lng": 19.9382,
+    "shortDescription": "Nowoczesna kuchnia polska inspirowana tradycją Włoch. Rekomendacja przewodnika Michelin.",
+    "description": "Fiorentina mieści się w zabytkowej kamienicy przy najstarszej ulicy Krakowa.",
+    "openHours": "Wt–Nd 12:00–23:00",
+    "phone": "+48 12 426 36 24",
+    "tags": [
+      "Michelin",
+      "Bistecca",
+      "Wino",
+      "Elegancja"
+    ],
+    "imageAlt": "Eleganckie historyczne wnętrza Fiorentiny z ceglanymi ścianami i stołami premium",
+    "weekendCategories": [
+      "Kolacja",
+      "Koktajle"
+    ],
+    "image": ""
+  },
+  {
+    "id": "2",
+    "name": "Bottiglieria 1881",
+    "slug": "bottiglieria-1881",
+    "district": "Kazimierz",
+    "cuisine": "Polska",
+    "priceRange": "€€€€",
+    "isPremium": true,
+    "isNew": false,
+    "rating": 4.9,
+    "reviewCount": 480,
+    "address": "ul. Bocheńska 5, Kazimierz",
+    "lat": 50.0485,
+    "lng": 19.9443,
+    "shortDescription": "Pierwsza dwugwiazdkowa restauracja Michelin w Polsce. Tasting menu inspirowane naturą.",
+    "description": "Bottiglieria 1881 to absolutny szczyt polskiej sceny fine diningowej.",
+    "openHours": "Śr–So 18:00–23:00",
+    "phone": "+48 660 661 111",
+    "tags": [
+      "Tasting Menu",
+      "Michelin 2*",
+      "Wino",
+      "Prestiż"
+    ],
+    "imageAlt": "Kameralna sala Bottiglieria 1881 z widokiem na otwartą kuchnię",
+    "weekendCategories": [
+      "Kolacja"
+    ],
+    "image": ""
+  },
+  {
+    "id": "3",
+    "name": "Nolio",
+    "slug": "nolio",
+    "district": "Kazimierz",
+    "cuisine": "Włoska",
+    "priceRange": "€€",
+    "isPremium": true,
+    "isNew": false,
+    "rating": 4.7,
+    "reviewCount": 2450,
+    "address": "ul. Krakowska 27, Kazimierz",
+    "lat": 50.0494,
+    "lng": 19.9427,
+    "shortDescription": "Autentyczna włoska kuchnia z certyfikatem AVPN. Prawdziwa pizza neapolitańska i makaron.",
+    "description": "Nolio to krakowska ambasada Neapolu.",
+    "openHours": "Pon–Nd 12:00–22:00",
+    "phone": "+48 12 346 24 28",
+    "tags": [
+      "AVPN Pizza",
+      "Makaron",
+      "Włochy",
+      "Kazimierz"
+    ],
+    "imageAlt": "Świeża pizza neapolitańska z bufalą i bazylią prosto z pieca w Nolio",
+    "weekendCategories": [
+      "Kolacja",
+      "Brunch"
+    ],
+    "image": ""
+  },
+  {
+    "id": "4",
+    "name": "Zazie Bistro",
+    "slug": "zazie-bistro",
+    "district": "Kazimierz",
+    "cuisine": "Fusion",
+    "priceRange": "€€",
+    "isPremium": false,
+    "isNew": false,
+    "rating": 4.6,
+    "reviewCount": 1850,
+    "address": "ul. Józefa 34, Kazimierz",
+    "lat": 50.0503,
+    "lng": 19.9455,
+    "shortDescription": "Kultowe francuskie bistro w sercu Kazimierza. Michelin Bib Gourmand.",
+    "description": "Zazie Bistro od lat uwodzi krakowian niezmiennie pysznym konfitowanym udem kaczki.",
+    "openHours": "Pon–Nd 12:00–22:00",
+    "phone": "+48 12 430 65 30",
+    "tags": [
+      "Bib Gourmand",
+      "Kaczka",
+      "Francuska",
+      "Swobodna"
+    ],
+    "imageAlt": "Przytulne wnętrza Zazie Bistro z klimatyczną cegłą i kieliszkami wina",
+    "weekendCategories": [
+      "Brunch",
+      "Kolacja"
+    ],
+    "image": ""
+  },
+  {
+    "id": "5",
+    "name": "Karakter",
+    "slug": "karakter",
+    "district": "Kazimierz",
+    "cuisine": "Fusion",
+    "priceRange": "€€",
+    "isPremium": false,
+    "isNew": true,
+    "rating": 4.7,
+    "reviewCount": 980,
+    "address": "ul. Brzozowa 17, Kazimierz",
+    "lat": 50.0519,
+    "lng": 19.9468,
+    "shortDescription": "Odważna kuchnia skupiona wokół mięs, podrobów i ryb. Świetne wina i luźny klimat.",
+    "description": "Karakter słynie z bezkompromisowości.",
+    "openHours": "Wt–Nd 13:00–23:00",
+    "phone": "+48 12 430 65 30",
+    "tags": [
+      "Podroby",
+      "Steki",
+      "Wino Naturalne",
+      "Nowość"
+    ],
+    "imageAlt": "Talerz z kreatywnie podanym szpikiem kostnym w Karakterze",
+    "weekendCategories": [
+      "Kolacja",
+      "Koktajle"
+    ],
+    "image": ""
+  },
+  {
+    "id": "6",
+    "name": "Euskadi",
+    "slug": "euskadi",
+    "district": "Podgórze",
+    "cuisine": "Śródziemnomorska",
+    "priceRange": "€€€",
+    "isPremium": false,
+    "isNew": true,
+    "rating": 4.8,
+    "reviewCount": 410,
+    "address": "ul. Brodzińskiego 4, Podgórze",
+    "lat": 50.0445,
+    "lng": 19.9412,
+    "shortDescription": "Baskijskie tapas (pintxos) w kameralnej przestrzeni Podgórza.",
+    "description": "Euskadi to miniaturowy bar tapas przeniesiony wprost z San Sebastián.",
+    "openHours": "Wt–So 16:00–22:00",
+    "tags": [
+      "Pintxos",
+      "Owoce Morza",
+      "Hiszpania",
+      "Bib Gourmand"
+    ],
+    "imageAlt": "Baskijskie przekąski tapas serwowane na ladzie w barze Euskadi",
+    "weekendCategories": [
+      "Kolacja",
+      "Koktajle"
+    ],
+    "image": ""
+  },
+  {
+    "id": "7",
+    "name": "Karma Specialty Coffee",
+    "slug": "karma-specialty-coffee",
+    "district": "Krowodrza",
+    "cuisine": "Kawiarnia",
+    "priceRange": "€",
+    "isPremium": false,
+    "isNew": false,
+    "rating": 4.7,
+    "reviewCount": 1250,
+    "address": "ul. Krupnicza 12, Krowodrza",
+    "lat": 50.0635,
+    "lng": 19.9298,
+    "shortDescription": "Pionierzy kawy specialty i własna palarnia w Krakowie. Wegetariańskie jedzenie.",
+    "description": "Karma to jedna z pierwszych kawiarni specialty w Polsce.",
+    "openHours": "Pon–Nd 08:00–19:00",
+    "phone": "+48 12 422 13 55",
+    "tags": [
+      "Kawa Specialty",
+      "Palarnia",
+      "Wegańskie",
+      "Śniadanie"
+    ],
+    "imageAlt": "Parzona czarna kawa drip i wegańskie ciasto na stoliku w Karmie",
+    "weekendCategories": [
+      "Brunch",
+      "Na wynos"
+    ],
+    "image": ""
+  },
+  {
+    "id": "8",
+    "name": "Szara Gęś",
+    "slug": "szara-ges",
+    "district": "Stare Miasto",
+    "cuisine": "Polska",
+    "priceRange": "€€€",
+    "isPremium": false,
+    "isNew": false,
+    "rating": 4.5,
+    "reviewCount": 1670,
+    "address": "Rynek Główny 17, Stare Miasto",
+    "lat": 50.0614,
+    "lng": 19.937,
+    "shortDescription": "Polska kuchnia w eleganckim wydaniu z malowniczym widokiem na Sukiennice.",
+    "description": "Szara Gęś kusi prestiżową lokalizacją w zabytkowej Kamienicy Hetmańskiej.",
+    "openHours": "Pon–Nd 12:00–23:00",
+    "phone": "+48 12 618 91 70",
+    "tags": [
+      "Rynek Główny",
+      "Desery",
+      "Drób",
+      "Elegancja"
+    ],
+    "imageAlt": "Słynny deser Szara Gęś serwowany na gnieździe z waty cukrowej",
+    "weekendCategories": [
+      "Brunch",
+      "Kolacja",
+      "Live Music"
+    ],
+    "image": ""
+  },
+  {
+    "id": "9",
+    "name": "Albertina Fine Dining & Wine",
+    "slug": "albertina",
+    "district": "Stare Miasto",
+    "cuisine": "Polska",
+    "priceRange": "€€€€",
+    "isPremium": true,
+    "isNew": false,
+    "rating": 4.8,
+    "reviewCount": 520,
+    "address": "ul. Dominikańska 3, Stare Miasto",
+    "lat": 50.0592,
+    "lng": 19.9392,
+    "shortDescription": "Luksusowy fine dining, owoce morza ze świeżego homararium i wybitna karta win.",
+    "description": "Albertina to synonim elegancji.",
+    "openHours": "Wt–So 13:00–23:00",
+    "phone": "+48 12 346 13 46",
+    "tags": [
+      "Homararium",
+      "Owoce morza",
+      "Enoteka",
+      "Fine Dining"
+    ],
+    "imageAlt": "Nowoczesna i luksusowa piwnica Albertiny z rzędami butelek wina premium",
+    "weekendCategories": [
+      "Kolacja",
+      "Koktajle"
+    ],
+    "image": ""
+  },
+  {
+    "id": "10",
+    "name": "Trelkovsky Coffee",
+    "slug": "trelkovsky",
+    "district": "Podgórze",
+    "cuisine": "Kawiarnia",
+    "priceRange": "€",
+    "isPremium": false,
+    "isNew": false,
+    "rating": 4.8,
+    "reviewCount": 620,
+    "address": "ul. Piwna 21, Podgórze",
+    "lat": 50.0456,
+    "lng": 19.9532,
+    "shortDescription": "Przytulna kawiarnia specialty na Podgórzu, świetne ciasta i spokojny klimat.",
+    "description": "Trelkovsky to oaza spokoju tuż obok placu Bohaterów Getta.",
+    "openHours": "Pon–Nd 09:00–20:00",
+    "tags": [
+      "Kawa specialty",
+      "Ciasta",
+      "Ogródek",
+      "Podgórze"
+    ],
+    "imageAlt": "Jasne wnętrza kawiarni Trelkovsky z filiżanką cappuccino",
+    "weekendCategories": [
+      "Brunch",
+      "Ogródek",
+      "Na wynos"
+    ],
+    "image": ""
+  },
+  {
+    "id": "11",
+    "name": "Ramen People",
+    "slug": "ramen-people",
+    "district": "Grzegórzki",
+    "cuisine": "Azjatycka",
+    "priceRange": "€€",
+    "isPremium": false,
+    "isNew": true,
+    "rating": 4.7,
+    "reviewCount": 1890,
+    "address": "ul. Grzegórzecka 10, Grzegórzki",
+    "lat": 50.0589,
+    "lng": 19.9492,
+    "shortDescription": "Najpopularniejszy ramen w Krakowie — głębokie wywary i własny makaron.",
+    "description": "Ramen People to miejsce, które zrewolucjonizowało krakowskie podejście do japońskiej zupy.",
+    "openHours": "Pon–Nd 12:00–21:00",
+    "phone": "+48 12 432 10 98",
+    "tags": [
+      "Ramen",
+      "Kuchnia Japońska",
+      "Grzegórzki",
+      "Wegańskie"
+    ],
+    "imageAlt": "Miska gorącego ramenu z jajkiem ajitsuke w Ramen People",
+    "weekendCategories": [
+      "Kolacja",
+      "Na wynos"
+    ],
+    "image": ""
+  },
+  {
+    "id": "12",
+    "name": "Mazi",
+    "slug": "mazi",
+    "district": "Zabłocie",
+    "cuisine": "Śródziemnomorska",
+    "priceRange": "€€",
+    "isPremium": false,
+    "isNew": true,
+    "rating": 4.6,
+    "reviewCount": 140,
+    "address": "ul. Romanowicza 5, Zabłocie",
+    "lat": 50.046,
+    "lng": 19.9515,
+    "shortDescription": "Grecka restauracja i delikatesy na Zabłociu. Świeże meze i oliwa prosto z Grecji.",
+    "description": "Mazi przenosi smaki słonecznej Grecji do industrialnego Zabłocia.",
+    "openHours": "Wt–Nd 12:00–22:00",
+    "phone": "+48 12 999 88 77",
+    "tags": [
+      "Grecka",
+      "Meze",
+      "Zabłocie",
+      "Nowość"
+    ],
+    "imageAlt": "Stół zastawiony greckimi przystawkami meze w restauracji Mazi",
+    "weekendCategories": [
+      "Brunch",
+      "Kolacja",
+      "Ogródek"
+    ],
+    "image": ""
+  }
+]

@@ -1,0 +1,20 @@
+---
+export const prerender = false;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Homepage from '../components/home/Homepage';
+import { readData } from '../lib/cms';
+import type { Article, Venue } from '../types';
+
+const venues = await readData<Venue[]>('venues');
+const articles = await readData<Article[]>('articles');
+const heroSlides = await readData<any[]>('hero-slides');
+const pages = await readData<Record<string, any>>('pages');
+const pageData = pages?.['strona-glowna'] || {};
+---
+
+<BaseLayout
+  title={pageData.seo?.title || "Krakowska Gastronomia — Twój przewodnik po kulinarnym Krakowie"}
+  description={pageData.seo?.description || "Odkryj najlepsze restauracje, kawiarnie i bary Krakowa. Rankingi, recenzje i nowe otwarcia dla wymagających smakoszy."}
+>
+  <Homepage venues={venues} articles={articles} heroSlides={heroSlides} pageData={pageData} client:load />
+</BaseLayout>

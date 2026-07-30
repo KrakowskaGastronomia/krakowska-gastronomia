@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1",
+    "label": "NOWY LOKAL",
+    "title": "Nowa restauracja\nna Kazimierzu",
+    "subtitle": "Nowoczesna kuchnia w historycznym wnętrzu. Zobacz, co oferuje nowy lokal na kulinarnej mapie Krakowa.",
+    "ctaText": "Czytaj więcej",
+    "ctaHref": "/nowe-lokale",
+    "image": "/Zdjecia%20HERO/Strona%20Glowna%201.jpg",
+    "gradient": "linear-gradient(135deg, #2C1810 0%, #1A0F0A 100%)",
+    "isActive": true
+  },
+  {
+    "id": "2",
+    "label": "TOP RANKING",
+    "title": "Najlepsza pizza\nw Krakowie 2024",
+    "subtitle": "Sprawdziliśmy 23 lokale przez 6 miesięcy. Oto nasze zestawienie.",
+    "ctaText": "Zobacz ranking",
+    "ctaHref": "/rankingi/najlepsza-pizza-krakow-2024",
+    "image": "/Zdjecia%20HERO/Strona%20Glowna%202.jpg",
+    "gradient": "linear-gradient(135deg, #1A1614 0%, #0D0B09 100%)",
+    "isActive": true
+  },
+  {
+    "id": "3",
+    "label": "PREMIUM",
+    "title": "Fine dining\nbez kompromisów",
+    "subtitle": "Bottiglieria 1881, Nolio, Fiorentina — wyselekcjonowane miejsca dla wymagających gości.",
+    "ctaText": "Lokale Premium",
+    "ctaHref": "/premium",
+    "image": "/Zdjecia%20HERO/Strona%20Glowna%203.webp",
+    "gradient": "linear-gradient(135deg, #3D1A10 0%, #1A0A05 100%)",
+    "isActive": true
+  }
+]

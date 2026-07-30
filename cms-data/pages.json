@@ -1,0 +1,325 @@
+{
+  "strona-glowna": {
+    "seo": {
+      "title": "Krakowska Gastronomia — Twój przewodnik po kulinarnym Krakowie",
+      "description": "Odkryj najlepsze restauracje, kawiarnie i bary Krakowa. Rankingi, recenzje i nowe otwarcia dla wymagających smakoszy."
+    },
+    "sections": {
+      "noweLocale": {
+        "kicker": "Otwarcia",
+        "title": "Nowe lokale",
+        "cta": "Zobacz wszystkie"
+      },
+      "weekend": {
+        "kicker": "Weekend",
+        "title": "Co zjeść w Krakowie w ten weekend?",
+        "cta": "Zobacz wszystkie"
+      },
+      "premium": {
+        "kicker": "Selekcja Premium",
+        "title": "Lokale Premium",
+        "cta": "Zobacz wszystkie"
+      },
+      "promocja": {
+        "kicker": "Krakowska Gastronomia",
+        "title": "Odkrywaj najlepsze smaki Krakowa",
+        "description": "Od ukrytych kawiarni na klimatycznym Kazimierzu po nowoczesny street food i wykwintny fine dining na Starym Mieście. Pomożemy Ci znaleźć idealne miejsce na każdą okazję.",
+        "cta": "Zobacz ranking restauracji",
+        "ctaHref": "/rankingi"
+      },
+      "miasto": {
+        "kicker": "Miasto na talerzu",
+        "title": "Odkrywaj Kraków z naszą redakcją"
+      },
+      "mapa": {
+        "kicker": "Interaktywna Mapa",
+        "title": "Gastronomiczny Przewodnik",
+        "subtitle": "12 sprawdzonych restauracji w Krakowie",
+        "buttonText": "Otwórz mapę →"
+      },
+      "artykuly": {
+        "kicker": "Redakcja poleca",
+        "title": "Najnowsze publikacje",
+        "buttonText": "Wszystkie artykuły →"
+      }
+    }
+  },
+  "nowe-lokale": {
+    "seo": {
+      "title": "Nowe Lokale — Krakowska Gastronomia",
+      "description": "Świeżo otwarte restauracje i kawiarnie w Krakowie. Bądź na bieżąco z nowościami.",
+      "image": ""
+    },
+    "hero": {
+      "title": "Nowe Lokale",
+      "subtitle": "Świeżo otwarte miejsca na kulinarnej mapie Krakowa"
+    }
+  },
+  "premium": {
+    "seo": {
+      "title": "Premium — Krakowska Gastronomia",
+      "description": "Restauracje z certyfikatem Premium. Najwyższy poziom kuchni i obsługi.",
+      "image": ""
+    },
+    "hero": {
+      "title": "Krakowskie\nPremium",
+      "subtitle": "Certyfikowane miejsca wyjątkowej jakości",
+      "stat1Label": "Lokali premium",
+      "stat1Value": "24",
+      "stat2Label": "Lat doświadczeń",
+      "stat2Value": "15+",
+      "stat3Label": "Zadowolonych gości",
+      "stat3Value": "98%"
+    },
+    "intro": "Certyfikat Krakowskiej Gastronomii to gwarancja wyjątkowych doznań kulinarnych, doskonałej obsługi i niezapomnianej atmosfery.",
+    "pricing": [
+      {
+        "name": "Standard",
+        "price": "299 zł",
+        "period": "/ miesiąc",
+        "features": [
+          "Profil lokalu",
+          "Zdjęcia",
+          "Menu online",
+          "Mapa"
+        ],
+        "isFeatured": false,
+        "cta": "Wybierz plan"
+      },
+      {
+        "name": "Premium",
+        "price": "599 zł",
+        "period": "/ miesiąc",
+        "features": [
+          "Wszystko w Standard",
+          "Certyfikat Premium",
+          "Priorytet w rankingach",
+          "Artykuł recenzja"
+        ],
+        "isFeatured": true,
+        "cta": "Wybierz Premium"
+      },
+      {
+        "name": "Elite",
+        "price": "1299 zł",
+        "period": "/ miesiąc",
+        "features": [
+          "Wszystko w Premium",
+          "Sesja fotograficzna",
+          "Social media",
+          "Miesięczny raport"
+        ],
+        "isFeatured": false,
+        "cta": "Wybierz Elite"
+      }
+    ],
+    "ctaTitle": "Dołącz do grona najlepszych",
+    "ctaText": "Skontaktuj się z nami i dowiedz się jak zdobyć certyfikat Premium.",
+    "ctaButton": "Skontaktuj się"
+  },
+  "weekend": {
+    "seo": {
+      "title": "Weekend w Krakowie — Krakowska Gastronomia",
+      "description": "Co robić i gdzie jeść w Krakowie w weekend. Najlepsze propozycje na piątek, sobotę i niedzielę.",
+      "image": ""
+    },
+    "hero": {
+      "title": "Weekend w Krakowie",
+      "subtitle": "Najlepsze miejsca na kulinarny wypoczynek"
+    },
+    "days": [
+      "Piątek",
+      "Sobota",
+      "Niedziela"
+    ],
+    "categories": [
+      {
+        "label": "Brunch",
+        "emoji": "🥞"
+      },
+      {
+        "label": "Kolacja",
+        "emoji": "🍽️"
+      },
+      {
+        "label": "Koktajle",
+        "emoji": "🍸"
+      },
+      {
+        "label": "Na wynos",
+        "emoji": "📦"
+      },
+      {
+        "label": "Ogródek",
+        "emoji": "🌿"
+      },
+      {
+        "label": "Live Music",
+        "emoji": "🎵"
+      }
+    ]
+  },
+  "o-nas": {
+    "seo": {
+      "title": "O Nas — Krakowska Gastronomia",
+      "description": "Niezależny przewodnik po kulinarnym Krakowie tworzony przez pasjonatów jedzenia.",
+      "image": ""
+    },
+    "hero": {
+      "title": "O Krakowskiej Gastronomii",
+      "subtitle": "Niezależny głos kulinarnego Krakowa od 2009 roku",
+      "quote": "Jedzenie to kultura, historia i wspólnota przy stole."
+    },
+    "stats": [
+      {
+        "value": "500+",
+        "label": "Zrecenzowanych lokali"
+      },
+      {
+        "value": "15",
+        "label": "Lat na rynku"
+      },
+      {
+        "value": "120k",
+        "label": "Czytelników miesięcznie"
+      },
+      {
+        "value": "8",
+        "label": "Nagród branżowych"
+      }
+    ],
+    "mission": {
+      "quote": "Wierzymy, że dobre jedzenie zasługuje na dobre słowa.",
+      "paragraph1": "Krakowska Gastronomia to niezależny przewodnik kulinarny, który od 2009 roku opisuje najlepsze miejsca w mieście. Nie przyjmujemy zapłaty za recenzje — każda wizyta jest anonimowa i sfinansowana z własnej kieszeni.",
+      "paragraph2": "Nasz zespół tworzą dziennikarze, kucharze i miłośnicy gastronomii, którzy codziennie przemierzają ulice Krakowa w poszukiwaniu wyjątkowych smaków."
+    },
+    "team": [
+      {
+        "initial": "AK",
+        "name": "Anna Kowalska",
+        "role": "Redaktor Naczelny",
+        "bio": "Dziennikarka kulinarna z 12-letnim stażem. Absolwentka paryskiej Le Cordon Bleu."
+      },
+      {
+        "initial": "MN",
+        "name": "Marek Nowak",
+        "role": "Krytyk Kulinarny",
+        "bio": "Były szef kuchni, od 8 lat pisze recenzje. Specjalizuje się w kuchni śródziemnomorskiej."
+      },
+      {
+        "initial": "JW",
+        "name": "Julia Wiśniewska",
+        "role": "Fotograf Kulinarny",
+        "bio": "Fotografuje polskie restauracje od 6 lat. Jej zdjęcia pojawiły się w Vogue Polska."
+      },
+      {
+        "initial": "PZ",
+        "name": "Piotr Zając",
+        "role": "Sommelier",
+        "bio": "Certyfikowany sommelier WSET Level 3. Ekspert od win naturalnych i biodynamicznych."
+      }
+    ],
+    "cta": {
+      "title": "Chcesz z nami współpracować?",
+      "text": "Skontaktuj się z naszym zespołem i dowiedz się jak promować swój lokal.",
+      "button": "Napisz do nas"
+    }
+  },
+  "wspolpraca": {
+    "seo": {
+      "title": "Współpraca — Krakowska Gastronomia",
+      "description": "Promuj swój lokal w największym krakowskim przewodniku kulinarnym.",
+      "image": ""
+    },
+    "hero": {
+      "title": "Współpraca",
+      "subtitle": "Dotrzyj do dziesiątek tysięcy krakowskich smakoszy"
+    },
+    "stats": [
+      {
+        "value": "120k",
+        "label": "Czytelników miesięcznie"
+      },
+      {
+        "value": "85k",
+        "label": "Obserwujących w social media"
+      },
+      {
+        "value": "500+",
+        "label": "Lokali w bazie"
+      },
+      {
+        "value": "4.8",
+        "label": "Średnia ocena lokali"
+      }
+    ],
+    "benefits": [
+      {
+        "emoji": "📍",
+        "title": "Widoczność lokalna",
+        "text": "Twój lokal pojawia się na mapie i w wynikach wyszukiwania dla Krakowa."
+      },
+      {
+        "emoji": "⭐",
+        "title": "Certyfikat Premium",
+        "text": "Wyróżnienie certyfikatem, które buduje zaufanie gości."
+      },
+      {
+        "emoji": "📰",
+        "title": "Artykuł recenzja",
+        "text": "Profesjonalna recenzja napisana przez naszych krytyków kulinarnych."
+      },
+      {
+        "emoji": "📊",
+        "title": "Rankingi",
+        "text": "Obecność w naszych tematycznych rankingach restauracji."
+      }
+    ],
+    "contact": {
+      "email": "wspolpraca@krakowskagastronomia.pl",
+      "instagram": "@krakowskagastronomia"
+    },
+    "packages": [
+      "Podstawowy",
+      "Premium",
+      "Elite",
+      "Indywidualny"
+    ]
+  },
+  "nawigacja": {
+    "navItems": [
+      {
+        "label": "Nowe Lokale",
+        "href": "/nowe-lokale",
+        "isActive": true
+      },
+      {
+        "label": "Rankingi",
+        "href": "/rankingi",
+        "isActive": true
+      },
+      {
+        "label": "Premium",
+        "href": "/premium",
+        "isActive": true
+      },
+      {
+        "label": "Weekend",
+        "href": "/weekend",
+        "isActive": true
+      },
+      {
+        "label": "Artykuły",
+        "href": "/artykuly",
+        "isActive": true
+      },
+      {
+        "label": "O Nas",
+        "href": "/o-nas",
+        "isActive": true
+      }
+    ],
+    "ctaText": "Promuj swój lokal",
+    "ctaHref": "/wspolpraca"
+  }
+}

@@ -1,0 +1,306 @@
+[
+  {
+    "id": "1",
+    "slug": "najlepsza-pizza-krakow-2024",
+    "title": "10 najlepszych pizzerii w Krakowie 2024",
+    "subtitle": "Od neapolitańskiej po rzymską — gdzie w Krakowie zjeść naprawdę wybitną pizzę?",
+    "category": "pizza",
+    "publishedAt": "2024-03-15",
+    "updatedAt": "2024-09-01",
+    "excerpt": "Kraków przeżywa prawdziwy boom na pizzę. Sprawdziliśmy kilkadziesiąt lokali. Oto absolutni zwycięzcy.",
+    "icon": "🍕",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "3",
+        "comment": "Nolio to klasa sama dla siebie."
+      },
+      {
+        "position": 2,
+        "venueId": "1",
+        "comment": "Fiorentina serwuje wykwintną pizzę z pieca."
+      },
+      {
+        "position": 3,
+        "venueId": "12",
+        "comment": "Mazi zaskakuje świetnymi greckimi plackami."
+      },
+      {
+        "position": 4,
+        "venueId": "4",
+        "comment": "Zazie Bistro serwuje genialne tarty flambée."
+      },
+      {
+        "position": 5,
+        "venueId": "8",
+        "comment": "Szara Gęś proponuje pizzę w polskim stylu."
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "slug": "sushi-krakow-ranking",
+    "title": "Najlepsza kuchnia japońska i azjatycka w Krakowie 2024",
+    "subtitle": "Weryfikujemy krakowskie lokale azjatyckie.",
+    "category": "sushi",
+    "publishedAt": "2024-05-20",
+    "updatedAt": "2024-08-15",
+    "excerpt": "Rynek kuchni azjatyckiej w Krakowie dynamicznie rośnie.",
+    "icon": "🍣",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "11",
+        "comment": "Ramen People serwuje bezapelacyjnie najlepszy ramen."
+      },
+      {
+        "position": 2,
+        "venueId": "2",
+        "comment": "Bottiglieria 1881 wykorzystuje japońskie techniki."
+      },
+      {
+        "position": 3,
+        "venueId": "5",
+        "comment": "Karakter serwuje niesamowitą grasicę."
+      },
+      {
+        "position": 4,
+        "venueId": "9",
+        "comment": "Albertina oferuje wybitne surowe ryby."
+      },
+      {
+        "position": 5,
+        "venueId": "6",
+        "comment": "Euskadi serwuje surowe ryby w stylu tapas."
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "slug": "najlepsze-brunche-krakow",
+    "title": "Najlepsze brunche w Krakowie — top 8 miejsc",
+    "subtitle": "Leniwa niedziela, dobra kawa i obfity talerz.",
+    "category": "brunch",
+    "publishedAt": "2024-02-10",
+    "updatedAt": "2024-07-20",
+    "excerpt": "Sprawdziliśmy, gdzie w Krakowie brunch jest naprawdę wart późnego wstania z łóżka.",
+    "icon": "🥞",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "7",
+        "comment": "Karma Specialty Coffee to ikona krakowskiego brunchu."
+      },
+      {
+        "position": 2,
+        "venueId": "10",
+        "comment": "Trelkovsky Coffee kusi cichym ogródkiem."
+      },
+      {
+        "position": 3,
+        "venueId": "3",
+        "comment": "Nolio w weekendy serwuje włoskie brunche."
+      },
+      {
+        "position": 4,
+        "venueId": "4",
+        "comment": "Zazie Bistro to legendarne francuskie śniadania."
+      },
+      {
+        "position": 5,
+        "venueId": "12",
+        "comment": "Mazi proponuje śródziemnomorski brunch."
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "slug": "fine-dining-krakow",
+    "title": "Fine dining w Krakowie — 5 restauracji na wyjątkową kolację",
+    "subtitle": "Kiedy zwykłe wyjście to za mało.",
+    "category": "fine-dining",
+    "publishedAt": "2024-01-08",
+    "updatedAt": "2024-10-01",
+    "excerpt": "Fine dining to sztuka i opowieść na talerzu.",
+    "icon": "🥂",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "2",
+        "comment": "Bottiglieria 1881 to jedyna dwugwiazdkowa restauracja Michelin."
+      },
+      {
+        "position": 2,
+        "venueId": "9",
+        "comment": "Albertina uwodzi wyśmienitą enoteką."
+      },
+      {
+        "position": 3,
+        "venueId": "1",
+        "comment": "Fiorentina to jedno z najpiękniejszych miejsc."
+      },
+      {
+        "position": 4,
+        "venueId": "5",
+        "comment": "Karakter serwuje odważne, kreatywne dania."
+      },
+      {
+        "position": 5,
+        "venueId": "8",
+        "comment": "Szara Gęś łączy polską tradycję z nowoczesną formą."
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "slug": "kawiarnie-specialty-coffee-krakow",
+    "title": "Najlepsze kawiarnie specialty w Krakowie",
+    "subtitle": "Dla tych, którzy wiedzą, że kawa to coś więcej niż napój.",
+    "category": "kawiarnie",
+    "publishedAt": "2024-04-05",
+    "updatedAt": "2024-09-10",
+    "excerpt": "Kraków ma wspaniałą scenę kawy specialty.",
+    "icon": "☕",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "7",
+        "comment": "Karma to pionier specialty w Krakowie."
+      },
+      {
+        "position": 2,
+        "venueId": "10",
+        "comment": "Trelkovsky Coffee na Podgórzu serwuje doskonałe dripy."
+      },
+      {
+        "position": 3,
+        "venueId": "3",
+        "comment": "Nolio parzy wybitne włoskie espresso."
+      },
+      {
+        "position": 4,
+        "venueId": "4",
+        "comment": "Zazie Bistro serwuje klasyczną kawę."
+      },
+      {
+        "position": 5,
+        "venueId": "6",
+        "comment": "Euskadi serwuje autentyczne cafe cortado."
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "slug": "wino-naturalne-krakow",
+    "title": "Gdzie pić wino naturalne w Krakowie",
+    "subtitle": "Orange wine, pét-nat, biodynamika.",
+    "category": "wino",
+    "publishedAt": "2024-06-12",
+    "updatedAt": "2024-10-05",
+    "excerpt": "Wina naturalne na dobre zagościły w sercach krakowian.",
+    "icon": "🍷",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "5",
+        "comment": "Karakter ma jedną z największych selekcji win naturalnych."
+      },
+      {
+        "position": 2,
+        "venueId": "2",
+        "comment": "Bottiglieria 1881 oferuje perfekcyjny pairing."
+      },
+      {
+        "position": 3,
+        "venueId": "4",
+        "comment": "Zazie Bistro to doskonała selekcja win z małych winnic."
+      },
+      {
+        "position": 4,
+        "venueId": "9",
+        "comment": "Albertina posiada zautomatyzowaną enotekę."
+      },
+      {
+        "position": 5,
+        "venueId": "6",
+        "comment": "Euskadi proponuje niszowe wina baskijskie."
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "slug": "burgery-krakow-ranking",
+    "title": "Najlepsze burgery i street food w Krakowie 2024",
+    "subtitle": "Tapas, bao, ramen i burgery.",
+    "category": "burgery",
+    "publishedAt": "2024-07-01",
+    "updatedAt": "2024-09-20",
+    "excerpt": "Casual dining i street food w Krakowie osiągają wyżyny kulinarne.",
+    "icon": "🍔",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "11",
+        "comment": "Ramen People wyznacza trendy w casual street foodzie."
+      },
+      {
+        "position": 2,
+        "venueId": "5",
+        "comment": "Karakter serwuje unikalne burgery z koniny."
+      },
+      {
+        "position": 3,
+        "venueId": "6",
+        "comment": "Euskadi to małe, gwarne baskijskie tapas."
+      },
+      {
+        "position": 4,
+        "venueId": "12",
+        "comment": "Mazi proponuje doskonały grecki street food."
+      },
+      {
+        "position": 5,
+        "venueId": "7",
+        "comment": "Karma Specialty Coffee serwuje wybitne kanapki."
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "slug": "menu-degustacyjne-krakow",
+    "title": "Tasting Menu w Krakowie",
+    "subtitle": "Kilka godzin, wiele dań i jedna spójna historia szefa kuchni.",
+    "category": "tasting-menu",
+    "publishedAt": "2024-08-15",
+    "updatedAt": "2024-10-10",
+    "excerpt": "Menu degustacyjne to wielodaniowy spektakl kulinarny.",
+    "icon": "✨",
+    "venues": [
+      {
+        "position": 1,
+        "venueId": "2",
+        "comment": "Bottiglieria 1881: wybitny spektakl kulinarny."
+      },
+      {
+        "position": 2,
+        "venueId": "9",
+        "comment": "Albertina oferuje autorskie menu degustacyjne."
+      },
+      {
+        "position": 3,
+        "venueId": "1",
+        "comment": "Fiorentina proponuje wyjątkową podróż przez polskie smaki."
+      },
+      {
+        "position": 4,
+        "venueId": "5",
+        "comment": "Karakter serwuje bezkompromisowe menu degustacyjne."
+      },
+      {
+        "position": 5,
+        "venueId": "6",
+        "comment": "Euskadi oferuje unikalną opcję menu degustacyjnego."
+      }
+    ]
+  }
+]

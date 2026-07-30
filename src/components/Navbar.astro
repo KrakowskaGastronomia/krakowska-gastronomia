@@ -1,0 +1,137 @@
+---
+const navItems = [
+  { label: 'Strona Główna', href: '/' },
+  { label: 'Nowe Lokale', href: '/nowe-lokale' },
+  { label: 'Rankingi', href: '/rankingi' },
+  { label: 'Premium', href: '/premium' },
+  { label: 'Weekend', href: '/weekend' },
+  { label: 'O Nas', href: '/o-nas' },
+];
+---
+
+<header id="site-header" style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #FFFFFF; border-bottom: 1px solid rgba(26,22,20,0.1); transition: box-shadow 0.3s;">
+  <div style="max-width: 80rem; margin: 0 auto; padding: 0 2rem;">
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 5.25rem;">
+
+      <!-- Logo -->
+      <a href="/" aria-label="Krakowska Gastronomia — strona główna" style="flex-shrink: 0; display: flex; align-items: center; padding: 0.25rem 0;">
+        <img src="/logo_new.jpeg" alt="Krakowska Gastronomia" style="height: 4.25rem; width: auto; max-width: 260px; object-fit: contain; display: block;" loading="eager" onerror="this.src='/logo_white.jpg'" />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav id="desktop-nav" style="display: none;" aria-label="Główna nawigacja">
+        <div style="display: flex; align-items: center; gap: 2.5rem;">
+          {navItems.map(item => (
+            <a
+              href={item.href}
+              style="font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #1A1614; text-decoration: none; transition: color 0.2s;"
+              onmouseover="this.style.color='#C4784A'"
+              onmouseout="this.style.color='#1A1614'"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="/wspolpraca"
+            style="font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.625rem 1.25rem; border: 1px solid #C4784A; color: #C4784A; text-decoration: none; transition: all 0.25s; white-space: nowrap;"
+            onmouseover="this.style.background='#C4784A';this.style.color='#FFFFFF'"
+            onmouseout="this.style.background='transparent';this.style.color='#C4784A'"
+          >
+            Promuj swój lokal →
+          </a>
+        </div>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button
+        id="hamburger"
+        style="display: flex; flex-direction: column; gap: 5px; padding: 0.5rem; background: none; border: none; cursor: pointer;"
+        aria-label="Otwórz menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span style="display: block; width: 1.5rem; height: 1px; background: #1A1614; transition: all 0.3s;" class="ham-1"></span>
+        <span style="display: block; width: 1.5rem; height: 1px; background: #1A1614; transition: all 0.3s;" class="ham-2"></span>
+        <span style="display: block; width: 1rem; height: 1px; background: #1A1614; transition: all 0.3s; align-self: flex-end;" class="ham-3"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  @media (min-width: 1024px) {
+    #desktop-nav { display: flex !important; }
+    #hamburger { display: none !important; }
+  }
+</style>
+
+<!-- Mobile menu -->
+<div
+  id="mobile-menu"
+  style="position: fixed; inset: 0; z-index: 40; background: #FFFFFF; display: flex; flex-direction: column; justify-content: center; padding: 0 2.5rem; opacity: 0; pointer-events: none; transition: opacity 0.35s;"
+  aria-hidden="true"
+>
+  <nav style="display: flex; flex-direction: column; gap: 2.5rem;" aria-label="Menu mobilne">
+    {navItems.map((item, i) => (
+      <a
+        href={item.href}
+        class="mobile-link"
+        style={`font-family: 'Playfair Display', Georgia, serif; font-size: 2.5rem; font-weight: 400; color: #1A1614; text-decoration: none; opacity: 0; transform: translateY(1rem); transition: opacity 0.35s ease ${i * 60}ms, transform 0.35s ease ${i * 60}ms, color 0.2s;`}
+        onmouseover="this.style.color='#C4784A'"
+        onmouseout="this.style.color='#1A1614'"
+      >
+        {item.label}
+      </a>
+    ))}
+    <a
+      href="/wspolpraca"
+      class="mobile-link"
+      style={`font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #C4784A; text-decoration: none; opacity: 0; transform: translateY(1rem); transition: opacity 0.35s ease ${navItems.length * 60}ms, transform 0.35s ease ${navItems.length * 60}ms;`}
+    >
+      Promuj swój lokal →
+    </a>
+  </nav>
+  <div style="position: absolute; bottom: 3rem; left: 2.5rem; right: 2.5rem;">
+    <div style="height: 1px; background: rgba(26,22,20,0.1); margin-bottom: 1rem;"></div>
+    <p style="font-family: 'Barlow Condensed', system-ui, sans-serif; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6B6560;">Krakowska Gastronomia © 2024</p>
+  </div>
+</div>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  const links = document.querySelectorAll('.mobile-link');
+  let open = false;
+
+  hamburger?.addEventListener('click', () => {
+    open = !open;
+    hamburger.setAttribute('aria-expanded', String(open));
+    menu?.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      menu!.style.opacity = '1';
+      menu!.style.pointerEvents = 'auto';
+      document.body.style.overflow = 'hidden';
+      links.forEach(l => {
+        (l as HTMLElement).style.opacity = '1';
+        (l as HTMLElement).style.transform = 'translateY(0)';
+      });
+    } else {
+      menu!.style.opacity = '0';
+      menu!.style.pointerEvents = 'none';
+      document.body.style.overflow = '';
+      links.forEach(l => {
+        (l as HTMLElement).style.opacity = '0';
+        (l as HTMLElement).style.transform = 'translateY(1rem)';
+      });
+    }
+  });
+
+  menu?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      open = false;
+      menu.style.opacity = '0';
+      menu.style.pointerEvents = 'none';
+      document.body.style.overflow = '';
+    });
+  });
+</script>

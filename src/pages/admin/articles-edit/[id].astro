@@ -1,0 +1,29 @@
+---
+export const prerender = false;
+import { ArticleFormPage } from '../../../components/admin/ArticleFormPage';
+import { readData } from '../../../lib/cms';
+
+const { id } = Astro.params;
+const articles = await readData<any[]>('articles');
+const article = articles.find((a: any) => a.id === id) ?? null;
+---
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>{article ? `Edytuj: ${article.title}` : 'Artykuł nie znaleziony'} — Panel CMS</title>
+  <style>* { box-sizing: border-box; margin: 0; padding: 0; } body { font-family: 'Barlow', system-ui, sans-serif; }</style>
+</head>
+<body>
+  {article ? (
+    <ArticleFormPage initialArticle={article} client:load />
+  ) : (
+    <div style="padding:4rem;text-align:center;font-family:'Barlow',sans-serif;color:#6B6560">
+      Artykuł nie został znaleziony. <a href="/admin/articles" style="color:#8B2032">Wróć do listy</a>
+    </div>
+  )}
+</body>
+</html>

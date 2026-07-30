@@ -1,0 +1,83 @@
+---
+export const prerender = false;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readData } from '../../lib/cms';
+import type { Venue } from '../../types';
+
+const venues = await readData<Venue[]>('venues');
+const venue = venues.find(v => v.slug === Astro.params.slug);
+
+if (!venue) {
+  return Astro.redirect('/nowe-lokale');
+}
+---
+
+<BaseLayout
+  title={`${venue.name} — Krakowska Gastronomia`}
+  description={venue.shortDescription}
+>
+  <section style="background: #FAF8F4; padding: 10rem 2rem 6rem; position: relative; overflow: hidden; border-bottom: 1px solid rgba(26,22,20,0.06);">
+    <div style="max-width: 64rem; margin: 0 auto; position: relative;">
+      {venue.isNew && <span style="display: inline-block; background: #C4784A; color: #FAF8F4; font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.25rem 0.75rem; margin-bottom: 1.5rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">Nowe</span>}
+      {venue.isPremium && (
+        <span style="display: inline-flex; align-items: center; gap: 0.375rem; border: 1px solid rgba(196,120,74,0.5); padding: 0.25rem 0.625rem; margin-bottom: 1.5rem; margin-left: 0.5rem;">
+          <svg width="8" height="8" viewBox="0 0 10 10" fill="#C4784A"><path d="M5 0L6.18 3.18L9.51 3.18L6.82 5.14L7.94 8.09L5 6.09L2.06 8.09L3.18 5.14L0.49 3.18L3.82 3.18L5 0Z"/></svg>
+          <span style="color: #C4784A; font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Barlow Condensed', system-ui, sans-serif;">Premium</span>
+        </span>
+      )}
+      <h1 style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(3rem, 7vw, 5rem); font-weight: 700; color: #1A1614; line-height: 1.05; margin-bottom: 1rem;">{venue.name}</h1>
+      <p style="color: #6B6560; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">
+        {venue.district} · {venue.cuisine} · {venue.priceRange} · ★ {venue.rating}
+      </p>
+      <p style="color: #6B6560; font-size: 1rem; font-weight: 300; max-width: 40rem; line-height: 1.75; font-family: 'Barlow', system-ui, sans-serif;">{venue.shortDescription}</p>
+    </div>
+  </section>
+
+  <section style="background: #FAF8F4; padding: 5rem 2rem;">
+    <div style="max-width: 64rem; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 5rem;">
+      <div>
+        <div style="aspect-ratio: 16/9; background: radial-gradient(ellipse at 50% 40%, rgba(196,120,74,0.15) 0%, transparent 60%), linear-gradient(to bottom, #2a1b12 0%, #3d2417 40%, #1a100a 100%); margin-bottom: 2.5rem; position: relative; overflow: hidden;" role="img" aria-label={venue.imageAlt}>
+          <p style="position: absolute; bottom: 1rem; left: 1rem; right: 1rem; color: rgba(250,248,244,0.3); font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.8rem;">{venue.imageAlt}</p>
+        </div>
+        <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.75rem; font-weight: 700; color: #1A1614; margin-bottom: 1rem;">O restauracji</h2>
+        <p style="color: #6B6560; font-size: 0.9rem; font-weight: 300; line-height: 1.85; font-family: 'Barlow', system-ui, sans-serif;">{venue.description}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;">
+          {venue.tags.map((tag: string) => (
+            <span style="font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border: 1px solid rgba(26,22,20,0.15); color: #6B6560; font-family: 'Barlow Condensed', system-ui, sans-serif;">{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      <aside>
+        <div style="background: white; padding: 2rem; border: 1px solid rgba(26,22,20,0.1); position: sticky; top: 6rem;">
+          <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 400; color: #1A1614; margin-bottom: 1.5rem;">Informacje</h3>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <p style="color: #6B6560; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.25rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">Adres</p>
+              <p style="color: #1A1614; font-size: 0.875rem; font-weight: 300; font-family: 'Barlow', system-ui, sans-serif;">{venue.address}</p>
+            </div>
+            <div>
+              <p style="color: #6B6560; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.25rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">Godziny</p>
+              <p style="color: #1A1614; font-size: 0.875rem; font-weight: 300; font-family: 'Barlow', system-ui, sans-serif;">{venue.openHours}</p>
+            </div>
+            {venue.phone && (
+              <div>
+                <p style="color: #6B6560; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.25rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">Telefon</p>
+                <a href={`tel:${venue.phone}`} style="color: #1A1614; font-size: 0.875rem; font-weight: 300; text-decoration: none; font-family: 'Barlow', system-ui, sans-serif;">{venue.phone}</a>
+              </div>
+            )}
+            <div>
+              <p style="color: #6B6560; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.25rem; font-family: 'Barlow Condensed', system-ui, sans-serif;">Ocena</p>
+              <p style="font-size: 1.5rem; color: #C4784A;">★ {venue.rating} <span style="color: #6B6560; font-size: 0.875rem;">({venue.reviewCount} opinii)</span></p>
+            </div>
+            <div style="margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid rgba(26,22,20,0.1);">
+              <a href={venue.phone ? `tel:${venue.phone}` : '#'} style="display: block; text-align: center; padding: 0.875rem; background: #C4784A; color: #FFFFFF; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; font-family: 'Barlow Condensed', system-ui, sans-serif; transition: background 0.2s;" onmouseover="this.style.background='#ac6436'" onmouseout="this.style.background='#C4784A'">
+                Zarezerwuj stolik →
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
