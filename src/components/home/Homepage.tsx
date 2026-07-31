@@ -30,6 +30,17 @@ const layout = {
   x: 'clamp(1.5rem, 5vw, 4rem)',
 };
 
+function useBreakpoint() {
+  const [bp, setBp] = useState({ mobile: false, tablet: false });
+  useEffect(() => {
+    const update = () => setBp({ mobile: window.innerWidth < 640, tablet: window.innerWidth < 1024 });
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return bp;
+}
+
 function SectionHeader({
   title,
   cta,
@@ -444,6 +455,7 @@ function VenueCard({ venue, isNew }: { venue: Venue; isNew: boolean }) {
 }
 
 function NoweLocaleSection() {
+  const { mobile, tablet } = useBreakpoint();
   // Always exactly 4 cards: isNew first, fill with others if needed
   const isNewVenues = venues.filter(v => v.isNew);
   const rest = venues.filter(v => !v.isNew);
@@ -456,7 +468,7 @@ function NoweLocaleSection() {
   return (
     <section style={{
       background: c.white,
-      padding: `6.5rem ${layout.x} 5.25rem`,
+      padding: `${mobile ? '3.5rem' : '6.5rem'} ${layout.x} ${mobile ? '3rem' : '5.25rem'}`,
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -464,8 +476,8 @@ function NoweLocaleSection() {
         <SectionHeader title={title} cta={cta} href="/nowe-lokale" kicker={kicker} size="large" />
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: '1.25rem',
+          gridTemplateColumns: mobile ? '1fr' : tablet ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
+          gap: mobile ? '0.875rem' : '1.25rem',
         }}>
           {displayVenues.map(venue => (
             <VenueCard key={venue.id} venue={venue} isNew={venue.isNew} />
@@ -479,6 +491,7 @@ function NoweLocaleSection() {
 // ─── Section 3: Premium ───────────────────────────────────────────────────────
 
 function PremiumSection() {
+  const { mobile, tablet } = useBreakpoint();
   const premiumItems = premiumVenues.slice(0, 5);
   const [activePremium, setActivePremium] = useState(0);
   const activeVenue = premiumItems[activePremium] ?? premiumItems[0];
@@ -497,7 +510,7 @@ function PremiumSection() {
   return (
     <section style={{
       background: c.white,
-      padding: `7.25rem ${layout.x} 7.5rem`,
+      padding: `${mobile ? '4rem' : '7.25rem'} ${layout.x} ${mobile ? '3.5rem' : '7.5rem'}`,
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -537,9 +550,9 @@ function PremiumSection() {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(min(100%, 17rem), 0.8fr) minmax(min(100%, 24rem), 1.28fr) minmax(min(100%, 18rem), 0.92fr)',
-          gap: 'clamp(1.5rem, 3.4vw, 3rem)',
-          alignItems: 'center',
+          gridTemplateColumns: (mobile || tablet) ? '1fr' : 'minmax(0, 0.75fr) minmax(0, 1.25fr) minmax(0, 0.9fr)',
+          gap: mobile ? '1.5rem' : 'clamp(1.5rem, 3.4vw, 3rem)',
+          alignItems: (mobile || tablet) ? 'stretch' : 'center',
         }}>
           <div>
             {premiumItems.map((venue, i) => {
@@ -556,7 +569,7 @@ function PremiumSection() {
                   style={{
                     display: 'block',
                     width: '100%',
-                    minHeight: '4.4rem',
+                    minHeight: mobile ? '2.75rem' : '4.4rem',
                     padding: '0.55rem 0',
                     border: 'none',
                     borderBottom: `1px solid ${isActive ? 'rgba(196,120,74,0.36)' : 'rgba(26,22,20,0.09)'}`,
@@ -565,9 +578,13 @@ function PremiumSection() {
                     cursor: 'pointer',
                     color: isActive ? c.ink : 'rgba(26,22,20,0.22)',
                     fontFamily: f.playfair,
-                    fontSize: isActive ? 'clamp(2.1rem, 4.2vw, 3.8rem)' : 'clamp(1.9rem, 3.6vw, 3.2rem)',
+                    fontSize: mobile
+                      ? (isActive ? '1.4rem' : '1.2rem')
+                      : tablet
+                        ? (isActive ? 'clamp(1.5rem, 3vw, 2.2rem)' : 'clamp(1.3rem, 2.6vw, 1.85rem)')
+                        : (isActive ? 'clamp(2.1rem, 4.2vw, 3.8rem)' : 'clamp(1.9rem, 3.6vw, 3.2rem)'),
                     fontWeight: 400,
-                    lineHeight: 0.94,
+                    lineHeight: mobile ? 1.2 : 0.94,
                     transition: 'color 0.25s ease, border-color 0.25s ease, transform 0.25s ease',
                   }}
                 >
@@ -583,7 +600,7 @@ function PremiumSection() {
                 justifyContent: 'space-between',
                 gap: '1rem',
                 width: '100%',
-                maxWidth: '17rem',
+                maxWidth: mobile ? '100%' : '17rem',
                 minHeight: '44px',
                 marginTop: '2.2rem',
                 padding: '0.8rem 1.15rem',
@@ -611,7 +628,7 @@ function PremiumSection() {
           </div>
 
           <div style={{
-            minHeight: 'clamp(28rem, 42vw, 38rem)',
+            minHeight: mobile ? '16rem' : tablet ? '22rem' : 'clamp(28rem, 42vw, 38rem)',
             position: 'relative',
             borderRadius: '1rem',
             overflow: 'hidden',
@@ -662,10 +679,10 @@ function PremiumSection() {
               </p>
               <h3 style={{
                 fontFamily: f.playfair,
-                fontSize: 'clamp(2.2rem, 4vw, 4rem)',
+                fontSize: mobile ? '1.6rem' : tablet ? 'clamp(1.8rem, 3vw, 2.5rem)' : 'clamp(2.2rem, 4vw, 4rem)',
                 fontWeight: 400,
                 color: c.ink,
-                lineHeight: 0.98,
+                lineHeight: mobile ? 1.15 : 0.98,
                 marginBottom: '1.3rem',
               }}>{activeVenue.name}</h3>
               <p style={{
@@ -723,17 +740,22 @@ const weekendCategories = [
 ];
 
 function WeekendSection() {
+  const { mobile, tablet } = useBreakpoint();
   const isWideWeekendTile = (i: number) => i === 0 || i === 3 || i === 4 || i === 5;
   const kicker = pageData?.sections?.weekend?.kicker || 'Weekend';
   const title = pageData?.sections?.weekend?.title || 'Co zjeść w Krakowie w ten weekend?';
   const cta = pageData?.sections?.weekend?.cta || 'Zobacz wszystkie';
+
+  const gridCols = mobile ? 'repeat(2, 1fr)' : tablet ? 'repeat(3, 1fr)' : 'repeat(6, 1fr)';
+  const tileSpan = (i: number) => (!mobile && !tablet && isWideWeekendTile(i)) ? 'span 2' : 'span 1';
+  const tileMinH = (wide: boolean) => mobile ? '9rem' : tablet ? '11rem' : (wide ? '15.5rem' : '12rem');
 
   return (
     <section style={{
       background: c.warmWhite,
       backgroundImage: paperTexture,
       backgroundBlendMode: 'multiply',
-      padding: `7rem ${layout.x} 6rem`,
+      padding: `${mobile ? '4rem' : '7rem'} ${layout.x} ${mobile ? '3.5rem' : '6rem'}`,
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -741,9 +763,9 @@ function WeekendSection() {
         <SectionHeader title={title} cta={cta} href="/weekend" kicker={kicker} size="standard" align="stack" />
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(6, 1fr)',
-          gridAutoRows: 'minmax(12rem, auto)',
-          gap: '1rem',
+          gridTemplateColumns: gridCols,
+          gridAutoRows: 'minmax(9rem, auto)',
+          gap: mobile ? '0.625rem' : '1rem',
         }}>
           {weekendCategories.map((cat, i) => (
             <a
@@ -752,7 +774,7 @@ function WeekendSection() {
               style={{
                 textDecoration: 'none',
                 display: 'block',
-                gridColumn: isWideWeekendTile(i) ? 'span 2' : 'span 1',
+                gridColumn: tileSpan(i),
               }}
             >
               <motion.div
@@ -763,7 +785,7 @@ function WeekendSection() {
                   background: c.ink,
                   transition: 'border-color 0.2s',
                   height: '100%',
-                  minHeight: isWideWeekendTile(i) ? '15.5rem' : '12rem',
+                  minHeight: tileMinH(isWideWeekendTile(i)),
                   position: 'relative',
                 }}
                 whileHover={{ y: -3 }}
@@ -827,9 +849,9 @@ function WeekendSection() {
                 }}>
                   <p style={{
                     fontFamily: f.playfair,
-                    fontSize: isWideWeekendTile(i) ? 'clamp(1.65rem, 3vw, 2.35rem)' : '1.2rem',
+                    fontSize: mobile ? '1rem' : (isWideWeekendTile(i) ? 'clamp(1.65rem, 3vw, 2.35rem)' : '1.2rem'),
                     fontWeight: 400,
-                    fontStyle: isWideWeekendTile(i) ? 'italic' : 'normal',
+                    fontStyle: (!mobile && isWideWeekendTile(i)) ? 'italic' : 'normal',
                     color: '#FFFFFF',
                     lineHeight: 1.02,
                   }}>{cat.label}</p>
@@ -849,13 +871,13 @@ function WeekendSection() {
             style={{
               textDecoration: 'none',
               display: 'block',
-              gridColumn: 'span 2',
+              gridColumn: mobile ? 'span 2' : tablet ? 'span 3' : 'span 2',
             }}
           >
             <motion.div
               style={{
                 height: '100%',
-                minHeight: '15.5rem',
+                minHeight: mobile ? '9rem' : '15.5rem',
                 border: `1px solid ${c.burgundy}`,
                 borderRadius: '1rem',
                 background: c.white,
@@ -1302,92 +1324,6 @@ function MapAndArticlesSection() {
   );
 }
 
-// ─── Floating Social Icons ───────────────────────────────────────────────────
-
-function FloatingSocial() {
-  const [hovered, setHovered] = useState<string | null>(null);
-
-  return (
-    <div style={{
-      position: 'fixed',
-      left: 0,
-      top: '50%',
-      transform: 'translateY(-50%)',
-      zIndex: 100,
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '0.6rem',
-      background: 'rgba(255, 255, 255, 0.96)',
-      padding: '0.65rem 0.55rem 0.65rem 0.45rem',
-      border: '1px solid rgba(26, 22, 20, 0.12)',
-      borderLeft: 'none',
-      borderRadius: '0 14px 14px 0',
-      boxShadow: '0 10px 30px rgba(26, 22, 20, 0.08)',
-      backdropFilter: 'blur(10px)',
-    }}>
-      {/* Facebook */}
-      <a
-        href="https://www.facebook.com/groups/311222070258295"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Śledź nas na Facebooku"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: 42,
-          height: 42,
-          borderRadius: '10px',
-          background: hovered === 'fb' ? '#C4784A' : 'rgba(107, 101, 96, 0.1)',
-          color: hovered === 'fb' ? '#FFFFFF' : '#4A443F',
-          textDecoration: 'none',
-          transform: hovered === 'fb' ? 'scale(1.06) translateX(2px)' : 'scale(1) translateX(0)',
-          transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-          boxShadow: hovered === 'fb' ? '0 4px 14px rgba(196, 120, 74, 0.35)' : 'none',
-        }}
-        onMouseEnter={() => setHovered('fb')}
-        onMouseLeave={() => setHovered(null)}
-      >
-        {/* Facebook rounded square icon */}
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-        </svg>
-      </a>
-
-      {/* Instagram */}
-      <a
-        href="https://www.instagram.com/krakowskagastronomia/"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Śledź nas na Instagramie"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: 42,
-          height: 42,
-          borderRadius: '10px',
-          background: hovered === 'ig' ? '#C4784A' : 'rgba(107, 101, 96, 0.1)',
-          color: hovered === 'ig' ? '#FFFFFF' : '#4A443F',
-          textDecoration: 'none',
-          transform: hovered === 'ig' ? 'scale(1.06) translateX(2px)' : 'scale(1) translateX(0)',
-          transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-          boxShadow: hovered === 'ig' ? '0 4px 14px rgba(196, 120, 74, 0.35)' : 'none',
-        }}
-        onMouseEnter={() => setHovered('ig')}
-        onMouseLeave={() => setHovered(null)}
-      >
-        {/* Instagram rounded contour camera icon */}
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="6" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
-        </svg>
-      </a>
-    </div>
-  );
-}
-
 // ─── Main export ─────────────────────────────────────────────────────────────
 
 export default function Homepage(props: { venues: Venue[]; articles: Article[]; heroSlides: HeroSlide[]; pageData?: any }) {
@@ -1431,7 +1367,6 @@ export default function Homepage(props: { venues: Venue[]; articles: Article[]; 
         </div>
       </section>
       <MapAndArticlesSection />
-      <FloatingSocial />
     </>
   );
 }
